@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>직육면체의 전개도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 배경 장식 요소 -->
+  <div class="deco dashed-square" style="width:70px;height:70px; top:8%; left:8%;"></div>
+  <div class="deco dashed-square" style="width:46px;height:46px; top:70%; left:12%; animation-delay:-4s;"></div>
+  <div class="deco dotted-circle" style="width:54px;height:54px; top:15%; right:10%; animation-delay:-2s;"></div>
+  <div class="deco dotted-circle" style="width:88px;height:88px; bottom:10%; right:14%; animation-delay:-6s;"></div>
+  <div class="deco vertex-dot" style="top:30%; left:24%;"></div>
+  <div class="deco vertex-dot" style="top:60%; right:22%; animation-delay:-1.2s;"></div>
+  <div class="deco vertex-dot" style="bottom:18%; left:30%; animation-delay:-2.1s;"></div>
+
+  <!-- 화면 1 : 인트로 -->
+  <div class="screen" id="screen-intro">
+    <div class="intro-wrap">
+      <span class="eyebrow">초등 수학 · 5학년 도형</span>
+
+      <div class="cuboid-stage" aria-hidden="true">
+        <div class="viewer">
+          <div class="net">
+            <div class="face front"></div>
+            <div class="top-hinge"><div class="face"></div></div>
+            <div class="bottom-hinge"><div class="face"></div></div>
+            <div class="left-hinge"><div class="face"></div></div>
+            <div class="right-hinge">
+              <div class="face"></div>
+              <div class="back-hinge"><div class="face"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-dots" aria-hidden="true">
+        <span class="dot dot-right"></span>
+        <span class="dot dot-back"></span>
+        <span class="dot dot-left"></span>
+        <span class="dot dot-bottom"></span>
+        <span class="dot dot-top"></span>
+      </div>
+
+      <h1 class="title">직육면체의 <span class="accent">전개도</span></h1>
+      <p class="subtitle">펼치면 전개도, 접으면 직육면체! 함께 알아볼까요?</p>
+
+      <button class="enter-btn" id="enterBtn">
+        들어가기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 화면 2 : 학습 목표 -->
+  <div class="screen" id="screen-goal">
+    <div class="goal-wrap">
+      <span class="eyebrow">학습 목표</span>
+      <h2>오늘 우리가 배울 내용</h2>
+      <ul class="goal-list">
+        <li><span class="num">1</span> 직육면체의 전개도를 이해한다.</li>
+        <li><span class="num">2</span> 직육면체의 전개도를 찾을 수 있다.</li>
+        <li><span class="num">3</span> 여러 가지 직육면체의 전개도를 그릴 수 있다.</li>
+      </ul>
+      <button class="enter-btn" id="startQuizBtn">
+        학습 시작하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+      <button class="back-link" id="backBtn">← 처음 화면으로</button>
+    </div>
+  </div>
+
+  <!-- 화면 3 : 동기유발 (전개도 접기 관찰 + 예상 적어보기) -->
+  <div class="screen" id="screen-motivate">
+    <div class="quiz-wrap">
+      <span class="eyebrow">동기유발</span>
+      <h2 class="quiz-question">다음 전개도를 접으면 어떤 입체도형이 될까요?</h2>
+      <div class="quiz-counter" id="quizCounter">1 / 3</div>
+      <div class="quiz-dots" id="quizDots"></div>
+
+      <div class="quiz-body">
+        <div class="quiz-card quiz-stage-col">
+          <div class="quiz-cuboid-stage" id="motiStage">
+            <canvas id="motiCanvas"></canvas>
+          </div>
+          <div class="drag-hint" id="motiDragHint">👆 드래그해서 돌려보세요</div>
+          <div class="fold-slider-wrap">
+            <div class="fold-slider-labels"><span>펼치기</span><span>접기</span></div>
+            <input type="range" class="fold-slider" id="foldSlider" min="0" max="100" value="0">
+          </div>
+        </div>
+
+        <div class="quiz-card quiz-side-col">
+          <div class="mascot-row">
+            <div class="mascot">🙂</div>
+            <div class="speech-bubble" id="mascotText">슬라이더를 움직이기 전에, 먼저 접힌 모습을 상상해서 적어보세요!</div>
+          </div>
+
+          <div>
+            <p class="predict-label">🤔 접으면 어떤 모양이 될까요?</p>
+            <textarea class="predict-textarea" id="predictBox"></textarea>
+            <p class="predict-hint">먼저 자기 생각을 적어본 다음, 슬라이더를 움직여서 실제 모습을 확인해보세요.</p>
+          </div>
+
+          <div class="reveal-box" id="revealBox"></div>
+        </div>
+      </div>
+
+      <div class="quiz-nav" style="display:none;">
+        <button class="nav-btn" id="prevBtn">← 이전 문제</button>
+        <button class="next-btn" id="nextBtn">다음 문제 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 4 : 학습 문제 -->
+  <div class="screen" id="screen-problem">
+    <div class="problem-wrap">
+      <span class="eyebrow">학습 문제</span>
+      <p class="problem-statement" id="problemStatement">직육면체의 전개도를 이해하고<br>여러 가지 직육면체의 전개도를 그려 봅시다.</p>
+      <p class="click-hint" id="problemHint">화면을 클릭해 보세요</p>
+    </div>
+  </div>
+
+  <!-- 화면 5 : 학습 활동 안내 -->
+  <div class="screen" id="screen-activities">
+    <div class="activities-wrap">
+      <span class="eyebrow">학습 활동 안내</span>
+      <h2>오늘의 학습 활동</h2>
+      <div class="activity-list">
+        <div class="activity-item" id="activity-1"><span class="tag">활동 1</span> 직육면체의 전개도 살펴보기</div>
+        <div class="activity-item" id="activity-2"><span class="tag">활동 2</span> 직육면체의 전개도 찾아보기</div>
+        <div class="activity-item" id="activity-3"><span class="tag">활동 3</span> 직육면체의 전개도 그리기</div>
+      </div>
+      <p class="click-hint" id="activitiesHint">화면을 클릭해 보세요</p>
+    </div>
+  </div>
+
+  <!-- 화면 6 : 활동1 - 직육면체 상자 오려서 펼쳐보기 -->
+  <div class="screen" id="screen-activity1">
+    <div class="act1-wrap">
+      <span class="eyebrow">활동 1</span>
+      <h2 class="act1-question">직육면체 모양의 상자를 펼치면, 어떤 모양이 될까요?</h2>
+
+      <div class="act1-body">
+        <div class="act1-stage-col">
+          <div class="act1-cuboid-stage" id="act1Stage">
+            <canvas id="act1Canvas"></canvas>
+            <div class="act1-label-layer" id="act1LabelLayer">
+              <span class="vlabel3d" id="v3d-g" data-txt="ㄱ">ㄱ</span>
+              <span class="vlabel3d" id="v3d-n" data-txt="ㄴ">ㄴ</span>
+              <span class="vlabel3d" id="v3d-b" data-txt="ㅂ">ㅂ</span>
+              <span class="vlabel3d" id="v3d-m" data-txt="ㅁ">ㅁ</span>
+              <span class="vlabel3d" id="v3d-r" data-txt="ㄹ">ㄹ</span>
+              <span class="vlabel3d" id="v3d-d" data-txt="ㄷ">ㄷ</span>
+              <span class="vlabel3d" id="v3d-o" data-txt="ㅇ">ㅇ</span>
+              <span class="vlabel3d" id="v3d-s" data-txt="ㅅ">ㅅ</span>
+            </div>
+            <div class="drag-hint" id="dragHint">👆 드래그해서 돌려보세요</div>
+          </div>
+          <p class="act1-note" id="act1Note">상자를 드래그해서 돌려보면, 앞에서 안 보이던 꼭짓점(ㄷ, ㄹ, ㅅ, ㅇ)도 볼 수 있어요!</p>
+        </div>
+
+        <div class="quiz-card act1-side-col">
+          <p class="predict-label">✂️ 모서리를 순서대로 잘라 보세요</p>
+          <div class="edge-chip-list" id="edgeChipList"></div>
+          <button class="nav-btn act1-unfold-btn" id="unfoldBtn" disabled>펼쳐보기</button>
+          <div class="reveal-box" id="act1RevealBox">여섯 개의 직사각형 면이 나왔어요! 이렇게 잘라서 평평하게 펼친 그림을 <b>전개도</b>라고 해요.</div>
+          <button class="nav-btn act1-refold-btn" id="refoldBtn" style="display:none;">🔄 다시 접기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 8 : 활동2 - 전개도를 찾는 방법 (약속하기 다음 순서, nav.js의 SLIDE_ORDER 참고) -->
+  <div class="screen" id="screen-activity2">
+    <div class="act2-wrap">
+      <span class="eyebrow">활동 2</span>
+      <h2 class="act2-question">직육면체의 전개도를 찾는 방법을 알아봅시다</h2>
+
+      <div class="act2-body">
+        <div class="act2-method-col" id="act2MethodCol">
+          <button class="method-btn active" data-m="1">
+            <span class="method-tag">방법 1</span>
+            <span class="method-text">합동인 면이 <b>세 쌍</b>인지 확인합니다.</span>
+          </button>
+          <button class="method-btn" data-m="2">
+            <span class="method-tag">방법 2</span>
+            <span class="method-text">서로 다른 두 면의 모서리가 <b>직각</b>을 이룰 때 <b>길이가 같은지</b> 확인합니다.</span>
+          </button>
+          <button class="method-btn" data-m="3">
+            <span class="method-tag">방법 3</span>
+            <span class="method-text">면들을 굴려서 옮겼을 때 전개도가 <b>십자가 모양</b>이 되는지 확인합니다.</span>
+          </button>
+          <button class="method-btn" data-m="4">
+            <span class="method-tag">방법 4</span>
+            <span class="method-text">머리 속에서 <b>상상으로 접어</b>봅니다.</span>
+          </button>
+        </div>
+
+        <div class="act2-practice-col">
+          <div class="act2-practice-card" id="act2Practice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 9 : 활동3 - 전개도를 접으면 정말 직육면체가 될까요? -->
+  <div class="screen" id="screen-activity3">
+    <div class="act3-wrap">
+      <span class="eyebrow">활동 3</span>
+      <h2 class="act3-question">전개도를 접으면 정말 직육면체가 될까요?</h2>
+
+      <div class="act3-recap-card">
+        <p class="a2-sub-title">📋 전개도를 찾는 방법, 다시 떠올려 볼까요?</p>
+        <div class="act3-recap-row" id="act3RecapRow">
+          <button class="act3-recap-btn" data-m="1">방법 1</button>
+          <button class="act3-recap-btn" data-m="2">방법 2</button>
+          <button class="act3-recap-btn" data-m="3">방법 3</button>
+          <button class="act3-recap-btn" data-m="4">방법 4</button>
+        </div>
+        <div class="act3-recap-text" id="act3RecapText">위 버튼을 하나씩 눌러서 방법을 다시 확인해 보세요.</div>
+      </div>
+
+      <div class="act3-gallery">
+        <div class="act3-net-col" id="act3LeftCol"></div>
+        <div class="act3-stage-card" id="act3Stage">
+          <p class="act3-stage-hint">왼쪽·오른쪽의 전개도 중 하나를 클릭해 보세요.</p>
+        </div>
+        <div class="act3-net-col" id="act3RightCol"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 10 : 적용·발전 - 여러 가지 직육면체의 전개도 그리기 -->
+  <div class="screen" id="screen-activity4">
+    <div class="act4-wrap">
+      <span class="eyebrow">적용 · 발전</span>
+      <h2 class="act3-question">여러 가지 직육면체의 전개도 그리기</h2>
+
+      <div class="act4-problem-tabs" id="act4Tabs">
+        <button class="act4-tab">문제 1</button>
+        <button class="act4-tab">문제 2</button>
+        <button class="act4-tab">문제 3</button>
+      </div>
+      <p class="act4-instruction">직육면체의 겨냥도를 보고 전개도를 그려 보세요.</p>
+
+      <div class="act4-body">
+        <div class="act4-illust-col">
+          <div class="act4-illust" id="act4Illust"></div>
+        </div>
+
+        <div class="act4-grid-col">
+          <div class="act4-toolbar">
+            <div class="act4-tool-group">
+              <button class="act4-tool-btn" id="act4SolidBtn">✏️<span>실선</span></button>
+              <button class="act4-tool-btn" id="act4DashedBtn">📏<span>점선</span></button>
+            </div>
+            <div class="act4-tool-group">
+              <button class="act4-tool-btn" id="act4UndoBtn">↩️<span>이전</span></button>
+              <button class="act4-tool-btn" id="act4ResetBtn">🔄<span>초기화</span></button>
+            </div>
+          </div>
+          <p class="act4-hint">💡 모눈종이를 드래그해서 선을 그어 보세요.</p>
+          <div class="act4-grid-wrap" id="act4GridWrap"></div>
+          <div class="a2-btn-row">
+            <button class="a2-ghost-btn a2-ghost-btn-lg" id="act4CheckBtn">✅ 정답 확인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="act4-answer-overlay" id="act4AnswerOverlay">
+      <div class="act4-answer-card">
+        <div class="act4-answer-head">
+          <p class="a2-sub-title">📐 정답 전개도 예시</p>
+          <button class="act4-close-btn" id="act4CloseAnswerBtn">✕</button>
+        </div>
+        <div class="act4-answer-svg" id="act4AnswerSvg"></div>
+        <p class="act4-answer-note">전개도는 이 예시 말고도 다양하게 그릴 수 있어요. 면 6개가 겹치지 않고 서로 이어져 있는지 확인해 보세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 11 : 정리하기 - 5문제 형성평가 -->
+  <div class="screen" id="screen-activity5">
+    <div class="act5-wrap">
+      <span class="eyebrow">🧩 정리하기</span>
+      <h2 class="act3-question">배운 내용을 정리해 볼까요?</h2>
+      <div class="act5-progress" id="act5Progress">문제 1 / 5</div>
+      <div class="act5-card" id="act5Card">
+        <div id="act5QuestionArea"></div>
+        <div class="a2-btn-row" id="act5NextRow" style="display:none;">
+          <button class="a2-ghost-btn a2-ghost-btn-lg" id="act5NextBtn">다음 문제 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 화면 12 : 마무리 - 오늘 배운 내용 정리 -->
+  <div class="screen" id="screen-outro">
+    <div class="outro-wrap">
+      <span class="outro-badge">🎉 학습 완료</span>
+      <h2 class="outro-title">오늘 배운 내용을 정리해 볼까요?</h2>
+
+      <div class="outro-definition-card">
+        <div class="outro-fold-wrap"><div class="outro-fold-stage" id="outroFoldStage"></div></div>
+        <p class="outro-definition">
+          직육면체의 모서리를 잘라서 평면 위에 펼쳐 놓은<br>
+          그림을 직육면체의 <b>전개도</b>라고 합니다.
+        </p>
+      </div>
+
+      <div class="outro-recap-grid">
+        <div class="outro-recap-item"><span class="outro-recap-icon">🔍</span>전개도를 찾는 방법 4가지를 배웠어요</div>
+        <div class="outro-recap-item"><span class="outro-recap-icon">📦</span>전개도를 접으면 완전한 직육면체가 돼요</div>
+        <div class="outro-recap-item"><span class="outro-recap-icon">✏️</span>여러 가지 전개도를 직접 그려 봤어요</div>
+      </div>
+
+      <p class="outro-message">
+        오늘도 참 잘했어요! 이제 직육면체와 전개도는 여러분의 것이에요.<br>
+        다음 시간에 또 만나요 👋
+      </p>
+
+      <button class="a2-ghost-btn a2-ghost-btn-lg" id="outroRestartBtn">🏠 처음부터 다시 보기</button>
+    </div>
+  </div>
+
+  <!-- 화면 7 : 약속하기 - 전개도의 뜻 -->
+  <div class="screen" id="screen-promise">
+    <div class="promise-wrap">
+      <span class="eyebrow">🤝 약속하기</span>
+      <p class="promise-sentence">
+        직육면체의 모서리를 잘라서 평면 위에 펼쳐 놓은<br>
+        그림을 직육면체의 <span class="blank-box" id="promiseBlank"></span>라고 합니다.
+      </p>
+
+      <div class="net-diagram">
+        <div class="net-cell net-top"></div>
+        <div class="net-cell net-c1"></div>
+        <div class="net-cell net-c2"></div>
+        <div class="net-cell net-c3"></div>
+        <div class="net-cell net-c4"></div>
+        <div class="net-cell net-bottom"></div>
+      </div>
+
+      <p class="click-hint" id="promiseHint">화면을 클릭해 보세요</p>
+    </div>
+  </div>
+
+  <!-- 전역 네비게이션 바 -->
+  <div class="global-nav">
+    <button id="globalSound" class="sound-toggle-btn" title="효과음 켜기/끄기">🔊</button>
+    <button id="globalPrev">← 이전</button>
+    <div class="nav-dots" id="globalDots">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button id="globalNext">다음 →</button>
+  </div>
+
+<script src="js/sound.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/motivate3d.bundle.js"></script>
+<script src="js/motivate.js"></script>
+<script src="js/problem.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/activity1.bundle.js"></script>
+<script src="js/promise.js"></script>
+<script src="js/activity2.js"></script>
+<script src="js/activity3.js"></script>
+<script src="js/activity4.js"></script>
+<script src="js/activity5.js"></script>
+<script src="js/outro.js"></script>
+</body>
+</html>
